@@ -5,7 +5,10 @@ import com.warehouse.orchestrator_service.dto.TaskResponse;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.*;
 
-@FeignClient(name = "robot-service")
+@FeignClient(
+        name = "robot-service",
+        contextId = "taskClient"
+)
 public interface TaskClient {
 
     @PostMapping("/api/tasks")

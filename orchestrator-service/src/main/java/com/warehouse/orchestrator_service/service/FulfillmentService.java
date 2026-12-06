@@ -17,6 +17,7 @@ public class FulfillmentService {
 
     public String startFulfillment(FulfillmentRequest request) {
 
+        //check stock in the inventory
         boolean available = inventoryClient.checkStock(
                 request.getProductCode(),
                 request.getQuantity()
@@ -28,6 +29,7 @@ public class FulfillmentService {
             );
         }
 
+        //reserve stock
         inventoryClient.reserveStock(
                 request.getProductCode(),
                 request.getQuantity()
@@ -37,6 +39,7 @@ public class FulfillmentService {
 
             RobotResponse robot = robotClient.assignRobot();
 
+            //Initializing task request
             TaskRequest taskRequest = new TaskRequest();
 
             taskRequest.setTaskNumber("TASK-" + System.currentTimeMillis());
